@@ -1,1 +1,18 @@
+So this is the first lab of the Authentication Vulnerabilities. In it we identify the Username and there password using the brute force attack and different response.
 
+- In the beginning, we are given with the list of username and passsword.
+- Now access the lab, you will see a login page and we are not given any credentials, so we need to figure out ourself.
+
+- Open Burp suite and intercept the traffic and send the "login" page request to the intruduer tab (by right click or by Ctrl+I).
+- Now we have 2 parameter - username and password.
+- We will find the username first, for that we will set the username position as the payload position using § symbol (see the screenshot I had attached)
+- Now set the attack type to "Sniper".
+- On the right you will see the "payload" panel, in it select "Simple List" and in the payload configuration the list of username that we got in the beginning.
+- Now click on start attack and we need to check the length of the response, the one which is longer than other, that is our required username response.
+- So we will get our username which is "as"
+
+- Now close this attack, and do the same for the password parameter and also add the username that we got in the username field.
+- start the attack, we will check for the status code of "302" - it means we found a match and attack was successful, where you this code that is our required password.
+- We get the password as "jennifer".
+
+- Now use the creds to login and your lab is done.
