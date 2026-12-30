@@ -1,1 +1,46 @@
+- In this lab, we identify the victim's password using a brute-force attack by exploiting a logic flaw in the password brute-force protection mechanism.
 
+- In the beginning, we are given with the default credentials wiener/peter and victim's username: carlos.
+- We are also provided with a list of candidate passwords.
+
+- Now here the thing I had thought of solving this lab with normal brute force attack that we had performed in previous labs and also it get solved.
+- As we already had username and also the list of password.
+- There is nothing wrong in it.. but we are supposed to solve in the way the lab wants to under the concept of Broken Brute force protection.
+
+- Following is the explaination.
+
+- First, investigate the login page by entering incorrect credentials. You will notice that after 3 consecutive incorrect login attempts, your IP address gets temporarily blocked.
+- However, there is a logic flaw in this protection mechanism. We can reset the failed login attempt counter by successfully logging in to our own account before reaching the limit.
+- Now enter an invalid username and password, intercept the request using Burp Suite and send the POST /login request to the Intruder tab.
+- Now we have two parameters for our attack:
+1. username
+2. password
+- Set the attack type to Pitchfork, as we need to test two payload lists simultaneously.
+- Now click on Resource pool to open the Resource Pool side panel.
+- Add the attack to a resource pool and set Maximum concurrent requests to 1.
+- This is important because we want to send only one request at a time. It ensures that the login attempts reach the server in the correct order and that we can reset the failed login counter properly.
+- Now click on the Payloads side panel.
+- First, select Payload position 1, which is the username parameter.
+- Here, we need to create a list that alternates between our username (wiener) and the victim's username (carlos).
+- Make sure that:
+- The first entry is wiener.
+- The second entry is carlos.
+- Continue alternating between both usernames.
+- Repeat carlos at least 100 times.
+- Now edit the list of candidate passwords.
+
+- Before every candidate password, add our own password (peter).
+- Make sure the password list is aligned with the username list.
+- The idea is that whenever the username is wiener, the corresponding password will be peter.
+- This allows us to successfully log in to our own account and reset the failed login counter before attempting another password against Carlos.
+- Now select Payload position 2 from the Payload Position drop-down list and add the modified password list.
+- Once both payload lists are configured correctly, click on Start attack.
+- After the attack finishes, go to the results table and filter the responses to hide all responses with status code 200.
+- Now sort the remaining results by the username parameter.
+- You will notice that there is only one response with status code 302 for the username carlos. The password is our required password, which is amanda.
+
+- Now open the login page again and enter the following credentials:
+- Username: carlos
+- Password: amanda
+- After logging in successfully, access Carlos's account page.
+- The lab is now solved.
