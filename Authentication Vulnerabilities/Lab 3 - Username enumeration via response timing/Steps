@@ -1,1 +1,37 @@
+- In this lab, we identify the valid username and password using a brute-force attack based on response timing.
 
+- In the beginning, we are given a list of usernames and passwords.
+- Now access the lab, you will see a login page. We are not given any credentials, so we need to figure them out ourselves.
+- Open Burp Suite, intercept the login request and send the POST /login request to the Repeater tab.
+- Now experiment with different usernames and passwords. You will notice that after making too many incorrect login attempts, your IP gets blocked.
+- To bypass this IP-based brute-force protection, we need to check whether the application supports the X-Forwarded-For header.
+- Add the X-Forwarded-For header to the request. This header allows us to spoof our IP address by providing a different IP value with each request.
+- Now continue experimenting with different usernames and passwords. Pay close attention to the response time.
+- You will notice that when we enter an invalid username, the response time remains almost the same. 
+- However, when we enter a valid username, the response time increases depending on the length of the password entered.
+- This happens because the application takes additional time to process the password when the username is valid.
+- Now send this request to the Intruder tab.
+- Set the attack type to Pitchfork because we have two payload positions that need to be tested simultaneously.
+
+- Now add two payload positions:
+1. X-Forwarded-For header
+2. username parameter
+- For the password parameter, enter a very long string of characters. This will help us identify valid usernames through the difference in response times.
+- Now go to the Payloads side panel.
+- For Payload position 1, select the payload type as Numbers and configure the following:
+- From: 1, To: 100 and Step: 1
+  This will generate different numbers to spoof our IP address.
+- Now select Payload position 2 and add the list of usernames that we got in the beginning.
+- Click on Start attack.
+- Once the attack finishes, click on 3 dots on the right side and select the Response received and Response completed options.
+
+- Now observe the response timing columns. You will notice that one username has a significantly longer response time compared to the others, this indicates that we have found a valid username.
+- Our required username is info.
+- Now close this attack and create a new Intruder attack using the same login request.
+- Again, add the X-Forwarded-For header and set a payload position for it.
+- Enter the username we identified (info) in the username parameter and add a payload position to the password parameter.
+- Do the same for this step also that we had done for the username part.
+- Once the attack finishes, check the Status column in the results table.
+- Look for the response with the status code 302. This indicates a successful login attempt, as the application redirects us to another page after authentication.
+- The password corresponding to this response is our required password, which is joshua.
+- Login with these creds and your lab is completed.
